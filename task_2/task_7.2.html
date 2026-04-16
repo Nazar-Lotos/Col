@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 7.2: Активність у фітнес-додатку</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .chart-container {
+            width: 60%;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="chart-container">
+        <canvas id="fitnessChart"></canvas>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('fitnessChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'doughnut', // Тип: кільцева діаграма
+            data: {
+                labels: ['Кардіо', 'Силові тренування', 'Йога та стретчинг', 'HIIT', 'Пілатес', 'Функціональний тренінг', 'Бігові тренування'],
+                datasets: [{
+                    label: 'Годин на місяць',
+                    data: [450, 380, 290, 210, 165, 245, 320],
+                    backgroundColor: [
+                        '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0',
+                        '#9966FF', '#FF9F40', '#8AC926'
+                    ],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Розподіл годин активності за категоріями тренувань',
+                        font: { size: 18 }
+                    },
+                    legend: { position: 'right' }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

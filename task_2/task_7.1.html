@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 7.1: Тренди продажів електроніки</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .chart-container {
+            width: 80%;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="chart-container">
+        <canvas id="salesChart"></canvas>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('salesChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'line', // Тип графіка: лінійний
+            data: {
+                labels: ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень'],
+                datasets: [
+                    {
+                        label: 'Смартфони',
+                        data: [125, 145, 189, 156, 178, 198],
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        tension: 0.4 // Згладжування ліній
+                    },
+                    {
+                        label: 'Ноутбуки',
+                        data: [78, 85, 102, 95, 112, 125],
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Планшети',
+                        data: [45, 52, 68, 58, 72, 85],
+                        borderColor: 'rgba(255, 206, 86, 1)',
+                        backgroundColor: 'rgba(255, 206, 86, 0.2)',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Аксесуари',
+                        data: [234, 267, 298, 256, 289, 312],
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Динаміка продажів електроніки за півроку',
+                        font: { size: 18 }
+                    },
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    x: { title: { display: true, text: 'Місяць' } },
+                    y: { title: { display: true, text: 'Кількість проданих одиниць' }, beginAtZero: true }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
